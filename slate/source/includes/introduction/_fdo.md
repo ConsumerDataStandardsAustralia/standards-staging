@@ -19,6 +19,7 @@ Added FDOs for April 2028
 + Client Authentication
 + HTTP Headers
 + Resource endpoint version increment
++ Get Transaction Detail v4
 + Shared Responsibility > Energy > Endpoint Variations
 + Fallback Authentication Flows
 + Redirect to Web
@@ -60,6 +61,7 @@ The table below highlights these areas of the standards.
 |[Section 15 (Transaction Security)](#15-transaction-security) | Data Holders and Data Recipients **MUST** comply with section 15 (Transaction Security) on and from **30 April 2028**. | 30 April 2028 |
 |[HTTP Headers](#http-headers) | <ul><li>Data Recipients **SHOULD** continue to send the *x-fapi-customer-ip-address* header in accordance with its specification in any corresponding version requests, including where a range is requested, to ensure customer presence is interpreted correctly.</li><li>Data Holders **MUST** support the *x-fapi-interaction-id* header at the PAR and Token endpoints (see [HTTP Headers](#http-headers) and [Request and Response Correlation](#3-2-request-and-response-correlation)) on and from **30 April 2028**.</li> <li>Data Recipients **MAY** set the *x-fapi-interaction-id* header at the PAR and Token endpoints to assist in traceability (see [HTTP Headers](#http-headers) and [Request and Response Correlation](#3-2-request-and-response-correlation)) on and from **30 April 2028**.</li>| 30 April 2028 |
 |[Resource endpoint version increment](#endpoint-version-schedule) | <ul><li>Data Holders **MUST** support applicable resource endpoint versions which have been incremented to specify the *x-fapi-end-user-present* request header on and from **30 April 2028**.</li><li>Data Holders **MAY** retire deprecated versions on and from **31 May 2028**.</li><li>Data Holders **MUST** refer to the *x-fapi-end-user-present* header to determine customer presence for NFR purposes on and from **30 April 2028**.</li></ul> | 30 April 2028 |
+|[Get Transaction Detail](#cdr-banking-api_get-transaction-detail)|<ul><li>Data Holders **MUST** implement v4 of this endpoint on and from **30 April 2028**.</li><li>Data Holders **MAY** retire v3 of this endpoint on and from **31 May 2028**.</li></ul> | 30 April 2028 |
 |[Shared Responsibility > Energy > Endpoint&nbsp;Variations](#endpoint-variations) | Energy Data Holders **MUST** align to updated Secondary DH API header requirements on and from **30 April 2028**. | 30 April 2028 |
 |[Fallback Authentication Flows](#fallback-authentication-flows)| Data holders implementing Redirect to App **MUST** support the 'Redirect to Web' flow on and from **30 April 2028**. | 30 April 2028 |
 |[Redirect to Web](#redirect-to-web)| Data holders and data recipients **MUST** implement these standards on and from **30 April 2028**. | 30 April 2028 |
