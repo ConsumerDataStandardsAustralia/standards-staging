@@ -17,7 +17,7 @@ search: false
 # Get Transaction Detail V3
 This page documents the obsolete version 3 of the Get Transaction Detail endpoint.
 
-Data Holders can retire this version after **June 14th 2027**. Data Recipients must update to newer versions prior to this date.
+Data Holders can retire this version on and from **31 May 2028**. Data Recipients must update to newer versions prior to this date.
 
 
 
