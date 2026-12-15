@@ -230,7 +230,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -290,7 +293,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -339,7 +345,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -406,7 +415,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -454,7 +466,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -502,7 +517,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -550,7 +568,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -598,7 +619,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -649,7 +673,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -698,7 +725,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -749,7 +779,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -809,7 +842,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -864,7 +900,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -927,7 +966,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -987,7 +1029,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -1042,7 +1087,10 @@
             "$ref": "#/components/parameters/HeaderXFAPIInteractionId"
           },
           {
-            "$ref": "#/components/parameters/HeaderXFAPIEndUserPresent"
+            "$ref": "#/components/parameters/HeaderXFAPIAuthDate"
+          },
+          {
+            "$ref": "#/components/parameters/HeaderXFAPICustomerIPAddress"
           },
           {
             "$ref": "#/components/parameters/HeaderXCDSClientHeaders"
@@ -1191,21 +1239,30 @@
       },
       "HeaderXFAPIInteractionId": {
         "name": "x-fapi-interaction-id",
-        "description": "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+        "description": "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
         "in": "header",
         "required": false,
         "schema": {
           "type": "string"
         }
       },
-      "HeaderXFAPIEndUserPresent": {
-        "name": "x-fapi-end-user-present",
+      "HeaderXFAPIAuthDate": {
+        "name": "x-fapi-auth-date",
+        "description": "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
         "in": "header",
-        "x-conditional": true,
-        "description": "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+        "required": false,
         "schema": {
-          "type": "boolean",
-          "default": false
+          "type": "string"
+        },
+        "x-conditional": true
+      },
+      "HeaderXFAPICustomerIPAddress": {
+        "name": "x-fapi-customer-ip-address",
+        "description": "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
         }
       },
       "HeaderXCDSClientHeaders": {
@@ -1229,7 +1286,7 @@
         }
       },
       "XFAPIInteractionId": {
-        "description": "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+        "description": "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
         "required": true,
         "schema": {
           "type": "string"
