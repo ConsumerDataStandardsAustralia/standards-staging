@@ -7,17 +7,25 @@
 
   function tooltips($elements) {
     $elements.each(function() {
-      $(this).addClass('ref-link').addClass('tooltip');
-      var ref = $(this).attr('href');
-      if (ref != 'undefined') {
-        var tooltip_text = $(ref).parent().next().text();
-        if (tooltip_text != 'undefined') {
-          $(this).attr('data-text',tooltip_text);
-        } else {
-          $(this).removeClass('tooltip');
-        }
+      const $link = $(this);
+      const ref = $link.attr('href');
+
+      $link.addClass('ref-link');
+
+      const validRef = ref && ref.startsWith('#') && ref.length > 1;
+
+      const target = validRef
+        ? document.getElementById(ref.substring(1))
+        : null;
+
+      const tooltipText = target
+        ? $(target).parent().next().text().trim()
+        : '';
+
+      if (tooltipText.length > 0) {
+        $link.addClass('tooltip').attr('data-text', tooltipText);
       } else {
-        $(this).removeClass('tooltip');
+        $link.removeClass('tooltip').removeAttr('data-text');
       }
     });
   }

@@ -1,6 +1,22 @@
 ## 1. Overview
 
 ```diff
+Applied section numbering for reference throughout the Security Profile section
+
+Updated Non-Normative examples
+- "dataholderbrand-123"
++ "{dataHolderBrandId}"
+
+- "sub": "a9ebbef6-1f0b-44eb-96cf-0c5b51b37ab2"
++ "sub": "{ppid}"
+
+Replaced example values
+- 5ntwEOpMdPxxy49Gt28SXWY6j3afl2CP2
+- 5ntwEOpMdPxxy49Gt28SXWY6j3aflCP2
+- s6BhdRkqt3
+- 12345
++ {ClientId}
+
 Updated Overview with FAPI 2.0 references
 ```
 

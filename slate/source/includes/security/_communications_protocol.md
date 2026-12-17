@@ -40,7 +40,7 @@ In addition, Data Holders:
 1. **MUST** set the response header *x-fapi-interaction-id* in accordance with the [HTTP Headers](#http-headers) section, to track the interaction for resource endpoint responses (See [Request and Response Correlation](#3-2-request-and-response-correlation)).
 1. **MUST** log the value of *x-fapi-interaction-id* in the correlated request and response log entries.
 1. **MUST** accept *x-fapi-end-user-present* as an indicator that the end-user is present when a resource endpoint is called. 
-1. **MUST** log the value of *x-fapi-end-user-present* in the correlated resource request and response log entry.
+1. **MUST** log the value of *x-fapi-end-user-present* in the correlated resource request and response log entries.
 
 #### 3.1.3. Data Recipients
 Data Recipient Software Products **MUST** support the client provisions defined in section [5.3.3](https://openid.net/specs/fapi-security-profile-2_0.html#section-5.3.3) of **[[FAPI-2.0-Security-Profile]](#nref-FAPI-2-0-Security-Profile)**. 

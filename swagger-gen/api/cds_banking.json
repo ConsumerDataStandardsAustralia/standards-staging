@@ -1761,7 +1761,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/ResponseBankingTransactionByIdV3"
+              "$ref": "#/components/schemas/ResponseBankingTransactionByIdV4"
             }
           }
         }
@@ -4503,7 +4503,7 @@
           "crn"
         ]
       },
-      "ResponseBankingTransactionByIdV3": {
+      "ResponseBankingTransactionByIdV4": {
         "required": [
           "data",
           "links"
@@ -4511,7 +4511,7 @@
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/BankingTransactionDetailV3"
+            "$ref": "#/components/schemas/BankingTransactionDetailV4"
           },
           "links": {
             "$ref": "#/components/schemas/Links"
@@ -4521,7 +4521,7 @@
           }
         }
       },
-      "BankingTransactionDetailV3": {
+      "BankingTransactionDetailV4": {
         "allOf": [
           {
             "$ref": "#/components/schemas/BankingTransactionV2"
@@ -4545,7 +4545,7 @@
                   },
                   "extensionUType": {
                     "type": "string",
-                    "description": "Optional extended data specific to transactions. Currently extended data is supported for NPP service overlays.",
+                    "description": "Optional extended data specific to transactions. Currently, extended data is supported for NPP payment services.",
                     "enum": [
                       "nppPayload"
                     ]
@@ -4572,15 +4572,15 @@
                       "purposeCode": {
                         "type": "string",
                         "x-cds-type": "ExternalRef",
-                        "description": "Purpose of the payment. Format is defined by the NPP standards for the NPP overlay services including Osko (X2P1)."
+                        "description": "A specific, transactional-level code (typically 2 to 4 characters) that travels end-to-end with the payment. It describes the precise commercial or non-regulatory economic intent behind the transfer. The ISO 20022 format, a global payment messaging standard, is the basis upon which the mandatory core messaging standard within the NPP is defined."
                       },
                       "service": {
-                        "$ref": "#/components/schemas/NppPaymentService"
+                        "$ref": "#/components/schemas/NppPaymentServiceV2"
                       },
                       "serviceVersion": {
                         "type": "string",
                         "x-cds-type": "ExternalRef",
-                        "description": "Two-digit NPP service overlay version with leading zero.",
+                        "description": "Two-digit NPP payment service version, which may include a leading zero. The format follows the New Payments Platform Participant Back Office Design Considerations.",
                         "example": "03"
                       }
                     }
@@ -5899,13 +5899,13 @@
           "TRAVEL_CARDS"
         ]
       },
-      "NppPaymentService": {
+      "NppPaymentServiceV2": {
         "type": "string",
-        "description": "Identifier of the applicable overlay service. The _service_ is used in conjunction with the _serviceVersion_. See [here](#npp-services) for more details.",
+        "description": "Identifier of the applicable NPP payment service. The _service_ is used in conjunction with the _serviceVersion_. See [here](#npp-services) for more details.",
         "enum": [
           "X2P1",
-          "IFTI",
-          "BSCT",
+          "SCT",
+          "SCTXBRDR",
           "CATSCT"
         ],
         "example": "X2P1"
