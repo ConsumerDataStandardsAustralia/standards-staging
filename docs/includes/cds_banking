@@ -2944,7 +2944,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td>200</td>
 <td><a href="https://tools.ietf.org/html/rfc7231#section-6.3.1">OK</a></td>
 <td>Successful response</td>
-<td><a href="#schemacdr-banking-apiresponsebankingtransactionbyidv3">ResponseBankingTransactionByIdV3</a></td>
+<td><a href="#schemacdr-banking-apiresponsebankingtransactionbyidv4">ResponseBankingTransactionByIdV4</a></td>
 </tr>
 <tr>
 <td>400</td>
@@ -11342,11 +11342,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSresponsebankingtransactionbyidv3">ResponseBankingTransactionByIdV3</h3>
+<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSresponsebankingtransactionbyidv4">ResponseBankingTransactionByIdV4</h3>
 
 <p>
   <a id="cdr-banking-api_schema-base_responsebankingtransactionbyid"></a>
-  <a class="schema-anchor" id="schemacdr-banking-apiresponsebankingtransactionbyidv3"></a>
+  <a class="schema-anchor" id="schemacdr-banking-apiresponsebankingtransactionbyidv4"></a>
 </p>
 <pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
   </span><span class="s2">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -11388,7 +11388,7 @@ To perform this operation, you must be authenticated and authorised with the fol
   </span><span class="s2">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre>
-<h3 id="cdr-banking-api_responsebankingtransactionbyidv3_properties">Properties</h3>
+<h3 id="cdr-banking-api_responsebankingtransactionbyidv4_properties">Properties</h3>
 
 <table><thead>
 <tr>
@@ -11401,7 +11401,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 </thead><tbody>
 <tr>
 <td>data</td>
-<td><a href="#schemacdr-banking-apibankingtransactiondetailv3">BankingTransactionDetailV3</a></td>
+<td><a href="#schemacdr-banking-apibankingtransactiondetailv4">BankingTransactionDetailV4</a></td>
 <td>mandatory</td>
 <td></td>
 <td>none</td>
@@ -11422,11 +11422,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSbankingtransactiondetailv3">BankingTransactionDetailV3</h3>
+<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSbankingtransactiondetailv4">BankingTransactionDetailV4</h3>
 
 <p>
   <a id="cdr-banking-api_schema-base_bankingtransactiondetail"></a>
-  <a class="schema-anchor" id="schemacdr-banking-apibankingtransactiondetailv3"></a>
+  <a class="schema-anchor" id="schemacdr-banking-apibankingtransactiondetailv4"></a>
 </p>
 <pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
   </span><span class="s2">"accountId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
@@ -11462,7 +11462,7 @@ To perform this operation, you must be authenticated and authorised with the fol
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre>
-<h3 id="cdr-banking-api_bankingtransactiondetailv3_properties">Properties</h3>
+<h3 id="cdr-banking-api_bankingtransactiondetailv4_properties">Properties</h3>
 
 <p><em>allOf</em></p>
 
@@ -11528,7 +11528,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td><a href="#common-field-types">Enum</a></td>
 <td>optional</td>
 <td></td>
-<td>Optional extended data specific to transactions. Currently extended data is supported for NPP service overlays.</td>
+<td>Optional extended data specific to transactions. Currently, extended data is supported for NPP payment services.</td>
 </tr>
 <tr>
 <td>»» nppPayload</td>
@@ -11556,25 +11556,25 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td><a href="#common-field-types">ExternalRef</a></td>
 <td>optional</td>
 <td></td>
-<td>Purpose of the payment. Format is defined by the NPP standards for the NPP overlay services including Osko (X2P1).</td>
+<td>A specific, transactional-level code (typically 2 to 4 characters) that travels end-to-end with the payment. It describes the precise commercial or non-regulatory economic intent behind the transfer. The ISO 20022 format, a global payment messaging standard, is the basis upon which the mandatory core messaging standard within the NPP is defined.</td>
 </tr>
 <tr>
 <td>»»» service</td>
-<td><a href="#schemacdr-banking-apinpppaymentservice">NppPaymentService</a></td>
+<td><a href="#schemacdr-banking-apinpppaymentservicev2">NppPaymentServiceV2</a></td>
 <td>mandatory</td>
 <td></td>
-<td>Identifier of the applicable overlay service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
+<td>Identifier of the applicable NPP payment service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
 </tr>
 <tr>
 <td>»»» serviceVersion</td>
 <td><a href="#common-field-types">ExternalRef</a></td>
 <td>mandatory</td>
 <td></td>
-<td>Two-digit NPP service overlay version with leading zero.</td>
+<td>Two-digit NPP payment service version, which may include a leading zero. The format follows the New Payments Platform Participant Back Office Design Considerations.</td>
 </tr>
 </tbody></table>
 
-<h4 id="cdr-banking-api_bankingtransactiondetailv3_enumerated-values-main">Enumerated Values</h4>
+<h4 id="cdr-banking-api_bankingtransactiondetailv4_enumerated-values-main">Enumerated Values</h4>
 
 <table><thead>
 <tr>
@@ -14879,17 +14879,17 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSnpppaymentservice">NppPaymentService</h3>
+<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSnpppaymentservicev2">NppPaymentServiceV2</h3>
 
 <p>
   <a id="cdr-banking-api_schema-base_npppaymentservice"></a>
-  <a class="schema-anchor" id="schemacdr-banking-apinpppaymentservice"></a>
+  <a class="schema-anchor" id="schemacdr-banking-apinpppaymentservicev2"></a>
 </p>
 <pre class="highlight json tab-json"><code><span class="s2">"X2P1"</span><span class="w">
 </span></code></pre>
-<p><em>Identifier of the applicable overlay service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</em></p>
+<p><em>Identifier of the applicable NPP payment service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</em></p>
 
-<h3 id="cdr-banking-api_npppaymentservice_properties">Properties</h3>
+<h3 id="cdr-banking-api_npppaymentservicev2_properties">Properties</h3>
 
 <table><thead>
 <tr>
@@ -14905,11 +14905,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td><a href="#common-field-types">Enum</a></td>
 <td>mandatory</td>
 <td></td>
-<td>Identifier of the applicable overlay service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
+<td>Identifier of the applicable NPP payment service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
 </tr>
 </tbody></table>
 
-<h4 id="cdr-banking-api_npppaymentservice_enumerated-values-main">Enumerated Values</h4>
+<h4 id="cdr-banking-api_npppaymentservicev2_enumerated-values-main">Enumerated Values</h4>
 
 <table><thead>
 <tr>
@@ -14923,11 +14923,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 <tr>
 <td><em>anonymous</em></td>
-<td>IFTI</td>
+<td>SCT</td>
 </tr>
 <tr>
 <td><em>anonymous</em></td>
-<td>BSCT</td>
+<td>SCTXBRDR</td>
 </tr>
 <tr>
 <td><em>anonymous</em></td>

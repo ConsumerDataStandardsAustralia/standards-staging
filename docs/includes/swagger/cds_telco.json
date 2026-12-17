@@ -350,7 +350,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -360,17 +360,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -541,7 +550,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -551,17 +560,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -693,7 +711,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -703,17 +721,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -873,7 +900,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -883,17 +910,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1013,7 +1049,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1023,17 +1059,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1153,7 +1198,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1163,17 +1208,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1293,7 +1347,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1303,17 +1357,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1433,7 +1496,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1443,17 +1506,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1587,7 +1659,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1597,17 +1669,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1739,7 +1820,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1749,17 +1830,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -1882,7 +1972,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -1892,17 +1982,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -2073,7 +2172,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -2083,17 +2182,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -2247,7 +2355,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -2257,17 +2365,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -2436,7 +2553,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -2446,17 +2563,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -2627,7 +2753,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -2637,17 +2763,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -2801,7 +2936,7 @@
           },
           "style" : "simple"
         }, {
-          "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+          "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
           "explode" : false,
           "in" : "header",
           "name" : "x-fapi-interaction-id",
@@ -2811,17 +2946,26 @@
           },
           "style" : "simple"
         }, {
-          "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+          "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
           "explode" : false,
           "in" : "header",
-          "name" : "x-fapi-end-user-present",
+          "name" : "x-fapi-auth-date",
           "required" : false,
           "schema" : {
-            "default" : false,
-            "type" : "boolean"
+            "type" : "string"
           },
           "style" : "simple",
           "x-conditional" : true
+        }, {
+          "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+          "explode" : false,
+          "in" : "header",
+          "name" : "x-fapi-customer-ip-address",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
         }, {
           "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
           "explode" : false,
@@ -2922,7 +3066,7 @@
         "style" : "simple"
       },
       "XFAPIInteractionId" : {
-        "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+        "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
         "explode" : false,
         "required" : true,
         "schema" : {
@@ -3064,7 +3208,7 @@
         "style" : "simple"
       },
       "HeaderXFAPIInteractionId" : {
-        "description" : "An **[[RFC4122]](#nref-RFC4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](#nref-RFC4122)** UUID value is required to be provided in the response header to track the interaction.",
+        "description" : "An **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID used as a correlation id. If provided, the data holder **MUST** play back this value in the _x-fapi-interaction-id_ response header. If not provided a **[[RFC4122]](https://tools.ietf.org/html/rfc4122)** UUID value is required to be provided in the response header to track the interaction.",
         "explode" : false,
         "in" : "header",
         "name" : "x-fapi-interaction-id",
@@ -3074,18 +3218,28 @@
         },
         "style" : "simple"
       },
-      "HeaderXFAPIEndUserPresent" : {
-        "description" : "The presence of this header with a value of `true` indicates that the API is being called in a customer present context. Defaults to `false` if absent.",
+      "HeaderXFAPIAuthDate" : {
+        "description" : "The time when the customer last logged in to the Data Recipient Software Product as described in **[[FAPI-1.0-Baseline]](https://openid.net/specs/openid-financial-api-part-1-1_0.html)**. Required for all resource calls (customer present and unattended). Not required for unauthenticated calls.",
         "explode" : false,
         "in" : "header",
-        "name" : "x-fapi-end-user-present",
+        "name" : "x-fapi-auth-date",
         "required" : false,
         "schema" : {
-          "default" : false,
-          "type" : "boolean"
+          "type" : "string"
         },
         "style" : "simple",
         "x-conditional" : true
+      },
+      "HeaderXFAPICustomerIPAddress" : {
+        "description" : "The customer's original IP address if the customer is currently logged in to the data recipient. The presence of this header indicates that the API is being called in a customer present context. Not to be included for unauthenticated calls.",
+        "explode" : false,
+        "in" : "header",
+        "name" : "x-fapi-customer-ip-address",
+        "required" : false,
+        "schema" : {
+          "type" : "string"
+        },
+        "style" : "simple"
       },
       "HeaderXCDSClientHeaders" : {
         "description" : "The customer's original standard http headers [Base64](#common-field-types) encoded, including the original User-Agent header, if the customer is currently logged in to the data recipient. Mandatory for customer present calls. Not required for unattended or unauthenticated calls.",
