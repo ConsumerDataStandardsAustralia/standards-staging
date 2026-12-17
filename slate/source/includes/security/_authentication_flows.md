@@ -19,7 +19,7 @@ No other flows are currently supported.
 1.	**MUST** support the *request_uri* parameter in accordance with **[[RFC9126]](#nref-RFC9126)**.
 1.  **MUST** reject pushed authorisation requests whose *redirect_uri* does not exactly match one of the Data Recipient's registered *redirect_uris*.
 1.	**MUST** request a user identifier that can uniquely identify the customer and that is already known by the customer in the redirected page.
-1.	**MUST** implement controls, as appropriate to the authentication mechanism(s), to minimise the risks of attacks against the authentication process, such as rate limiting. 
+1.	**MUST** implement controls, as appropriate to the authentication mechanism(s), to minimise the risk of attacks against the authentication process, such as rate limiting.
 
 #### 4.1.2. Data Recipient Software Products
 
