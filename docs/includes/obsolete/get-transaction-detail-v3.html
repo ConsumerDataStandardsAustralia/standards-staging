@@ -489,6 +489,9 @@
                               </li>
                         </ul>
                     </li>
+                      <li>
+                        <a href="#npp-services" class="toc-h2 toc-link" data-title="NPP Services">NPP Services</a>
+                      </li>
               </ul>
           </li>
       </ul>
@@ -507,7 +510,7 @@
         <h1 id='get-transaction-detail-v3'>Get Transaction Detail V3</h1>
 <p>This page documents the obsolete version 3 of the Get Transaction Detail endpoint.</p>
 
-<p>Data Holders can retire this version after <strong>June 14th 2027</strong>. Data Recipients must update to newer versions prior to this date.</p>
+<p>Data Holders can retire this version on and from <strong>31 May 2028</strong>. Data Recipients must update to newer versions prior to this date.</p>
 
 <h2 id="cdr-banking-api_get-transaction-detail">Get Transaction Detail</h2>
 
@@ -9921,6 +9924,34 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td>mandatory</td>
 <td></td>
 <td>A unique identifier for a Banking instalment plan, generated according to <a href="#id-permanence">CDR ID Permanence</a> requirements.</td>
+</tr>
+</tbody></table>
+<h2 id='npp-services'>NPP Services</h2>
+<p>The <a href="#cdr-banking-api_schemas_tocSnpppaymentservice"><em>service</em> enumeration</a> provides the values for specifying New Payments Platform (NPP) payments by their NPP service category. These are explained in the following tables:</p>
+
+<p><strong>NPP Service Overlay Codes</strong></p>
+
+<table><thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>X2P1</td>
+<td>Represents the Osko payment service that allow consumers and businesses to send money between eligible accounts in near real-time.</td>
+</tr>
+<tr>
+<td>BSCT</td>
+<td>Basic Single Credit Transfers means a credit payment message sent over the NPP without an overlay. It is an individual transaction that will be cleared then settled.</td>
+</tr>
+<tr>
+<td>CATSCT</td>
+<td>Category Purpose Payments denote categorised payments for super, tax and payroll payments. This service helps third parties to instruct financial institutions on the purpose of the payment and priority. These payments may represent additional reference information in the payment message, which can be presented to the payee. For example, &quot;Adjustment pay for week ending 20/1/19&quot; or &quot;Commission payment for Quarter 1&quot;, up to date details of hours paid, superannuation contributions or details relevant to the employee payslip.</td>
+</tr>
+<tr>
+<td>IFTI</td>
+<td>International Funds Transfers Instructions (IFTIs) are payments sent between an Australian financial institution and an overseas financial institution.</td>
 </tr>
 </tbody></table>
 <p style="margin-bottom:300px"></p>

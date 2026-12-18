@@ -868,10 +868,10 @@
                                 <a href="#cdr-banking-api_schemas_tocSbankingtransactionv2" class="toc-h3 toc-link" data-title="BankingTransactionV2">BankingTransactionV2</a>
                               </li>
                               <li>
-                                <a href="#cdr-banking-api_schemas_tocSresponsebankingtransactionbyidv3" class="toc-h3 toc-link" data-title="ResponseBankingTransactionByIdV3">ResponseBankingTransactionByIdV3</a>
+                                <a href="#cdr-banking-api_schemas_tocSresponsebankingtransactionbyidv4" class="toc-h3 toc-link" data-title="ResponseBankingTransactionByIdV4">ResponseBankingTransactionByIdV4</a>
                               </li>
                               <li>
-                                <a href="#cdr-banking-api_schemas_tocSbankingtransactiondetailv3" class="toc-h3 toc-link" data-title="BankingTransactionDetailV3">BankingTransactionDetailV3</a>
+                                <a href="#cdr-banking-api_schemas_tocSbankingtransactiondetailv4" class="toc-h3 toc-link" data-title="BankingTransactionDetailV4">BankingTransactionDetailV4</a>
                               </li>
                               <li>
                                 <a href="#cdr-banking-api_schemas_tocSresponsebankingaccountsbalancelist" class="toc-h3 toc-link" data-title="ResponseBankingAccountsBalanceList">ResponseBankingAccountsBalanceList</a>
@@ -994,7 +994,7 @@
                                 <a href="#cdr-banking-api_schemas_tocSbankingproductcategoryv2" class="toc-h3 toc-link" data-title="BankingProductCategoryV2">BankingProductCategoryV2</a>
                               </li>
                               <li>
-                                <a href="#cdr-banking-api_schemas_tocSnpppaymentservice" class="toc-h3 toc-link" data-title="NppPaymentService">NppPaymentService</a>
+                                <a href="#cdr-banking-api_schemas_tocSnpppaymentservicev2" class="toc-h3 toc-link" data-title="NppPaymentServiceV2">NppPaymentServiceV2</a>
                               </li>
                               <li>
                                 <a href="#cdr-banking-api_schemas_tocSresponsebankinginstalmentplanlist" class="toc-h3 toc-link" data-title="ResponseBankingInstalmentPlanList">ResponseBankingInstalmentPlanList</a>
@@ -1331,18 +1331,6 @@
                                 <a href="#cdr-common-api_schemas_tocSdiscoveryoutage" class="toc-h3 toc-link" data-title="DiscoveryOutage">DiscoveryOutage</a>
                               </li>
                               <li>
-                                <a href="#cdr-common-api_schemas_tocSresponsegetconfigurationv1" class="toc-h3 toc-link" data-title="ResponseGetConfigurationV1">ResponseGetConfigurationV1</a>
-                              </li>
-                              <li>
-                                <a href="#cdr-common-api_schemas_tocSresponseversion" class="toc-h3 toc-link" data-title="ResponseVersion">ResponseVersion</a>
-                              </li>
-                              <li>
-                                <a href="#cdr-common-api_schemas_tocSconfigurationissuer" class="toc-h3 toc-link" data-title="ConfigurationIssuer">ConfigurationIssuer</a>
-                              </li>
-                              <li>
-                                <a href="#cdr-common-api_schemas_tocSleveldetailv1" class="toc-h3 toc-link" data-title="LevelDetailV1">LevelDetailV1</a>
-                              </li>
-                              <li>
                                 <a href="#cdr-common-api_schemas_tocSresponsecommoncustomer" class="toc-h3 toc-link" data-title="ResponseCommonCustomer">ResponseCommonCustomer</a>
                               </li>
                               <li>
@@ -1671,6 +1659,7 @@ Added FDOs for April 2028
 + Client Authentication
 + HTTP Headers
 + Resource endpoint version increment
++ Get Transaction Detail v4
 + Shared Responsibility &gt; Energy &gt; Endpoint Variations
 + Fallback Authentication Flows
 + Redirect to Web
@@ -1830,6 +1819,11 @@ Added FDOs for April 2028
 <td>30 April 2028</td>
 </tr>
 <tr>
+<td><a href="#cdr-banking-api_get-transaction-detail">Get Transaction Detail</a></td>
+<td><ul><li>Data Holders <strong>MUST</strong> implement v4 of this endpoint on and from <strong>30 April 2028</strong>.</li><li>Data Holders <strong>MAY</strong> retire v3 of this endpoint on and from <strong>31 May 2028</strong>.</li></ul></td>
+<td>30 April 2028</td>
+</tr>
+<tr>
 <td><a href="#endpoint-variations">Shared Responsibility &gt; Energy &gt; Endpoint&nbsp;Variations</a></td>
 <td>Energy Data Holders <strong>MUST</strong> align to updated Secondary DH API header requirements on and from <strong>30 April 2028</strong>.</td>
 <td>30 April 2028</td>
@@ -1889,6 +1883,8 @@ Updated title for [OAUTH2]:
 Removed Normative References:
 <span class="gd">- [FAPI-1.0-Baseline]
 - [FAPI-1.0-Advanced]
+- [RFC7521]
+- [RFC7523]
 </span>
 Added Normative References:
 <span class="gi">+ [RFC8725]
@@ -1960,7 +1956,7 @@ Added Normative References:
 </tr>
 <tr>
 <td><a id="nref-RFC7519"></a><a id="nref-JWT"></a><strong>[JWT]</strong> / <strong>[RFC7519]</strong></td>
-<td>JSON Web Token (JWT): <a href="https://datatracker.ietf.org/doc/html/rfc7519">https://datatracker.ietf.org/doc/html/rfc7519</a> <br> <strong>As updated by</strong> <a href="#nref-RFC8725">[RFC8725]</a></td>
+<td>JSON Web Token (JWT): <a href="https://datatracker.ietf.org/doc/html/rfc7519">https://datatracker.ietf.org/doc/html/rfc7519</a> <br> As updated by <strong><a href="#nref-RFC8725">[RFC8725]</a></strong></td>
 <td>May 2015</td>
 </tr>
 <tr>
@@ -2050,7 +2046,7 @@ Added Normative References:
 </tr>
 <tr>
 <td><a id="nref-RFC8725"></a><strong>[RFC8725]</strong></td>
-<td>JSON Web Token Best Current Practicies: <a href="https://datatracker.ietf.org/doc/html/rfc8725">https://datatracker.ietf.org/doc/html/rfc8725</a></td>
+<td>JSON Web Token Best Current Practices: <a href="https://datatracker.ietf.org/doc/html/rfc8725">https://datatracker.ietf.org/doc/html/rfc8725</a></td>
 <td>February 2020</td>
 </tr>
 </tbody></table>
@@ -2472,7 +2468,7 @@ Added Request Headers:
 </tr>
 <tr>
 <td><strong>x-fapi-end-user-present</strong></td>
-<td>The presence of this header with a value of <code>true</code> indicates that the API is being called in a customer present context. Defaults to <code>false</code> if absent. <br/>This is a Boolean type</td>
+<td>The presence of this header with a value of <code>true</code> indicates that the API is being called in a customer present context. Defaults to <code>false</code> if absent. <br/>This is a Boolean type.</td>
 <td>Conditional</td>
 </tr>
 <tr>
@@ -4668,7 +4664,8 @@ Added rows
 </tr>
 </tbody></table>
 <h1 style="display:none"></h1>
-<h1 id='security-profile'>Security Profile</h1><pre class="highlight diff tab-diff"><code>Applied section numbering for reference throughout the Security Profile section
+<h1 id='security-profile'>Security Profile</h1>
+<h2 id='1-overview'>1. Overview</h2><pre class="highlight diff tab-diff"><code>Applied section numbering for reference throughout the Security Profile section
 
 Updated Non-Normative examples
 <span class="gd">- "dataholderbrand-123"
@@ -4683,8 +4680,8 @@ Replaced example values
 - s6BhdRkqt3
 - 12345
 </span><span class="gi">+ {ClientId}
-</span></code></pre>
-<h2 id='1-overview'>1. Overview</h2><pre class="highlight diff tab-diff"><code>Updated Overview with FAPI 2.0 references
+</span>
+Updated Overview with FAPI 2.0 references
 </code></pre>
 <p>This information security profile incorporates security and interoperability requirements from <strong><a href="#nref-RFC6749">[RFC6749]</a></strong>, <strong><a href="#nref-RFC6750">[RFC6750]</a></strong>, <strong><a href="#nref-RFC7636">[RFC7636]</a></strong>, Open ID Connect 1.0 <strong><a href="#nref-OIDC">[OIDC]</a></strong>, FAPI 2.0 Security Profile <strong><a href="#nref-FAPI-2-0-Security-Profile">[FAPI-2.0-Security-Profile]</a></strong>, FAPI 2.0 Message Signing <strong><a href="#nref-FAPI-2-0-Message-Signing">[FAPI-2.0-Message-Signing]</a></strong> and other specifications. </p>
 
@@ -4844,7 +4841,7 @@ Recipients. Data Holders and Data Recipients <strong>MUST</strong> be created as
 <li><strong>MUST</strong> set the response header <em>x-fapi-interaction-id</em> in accordance with the <a href="#http-headers">HTTP Headers</a> section, to track the interaction for resource endpoint responses (See <a href="#3-2-request-and-response-correlation">Request and Response Correlation</a>).</li>
 <li><strong>MUST</strong> log the value of <em>x-fapi-interaction-id</em> in the correlated request and response log entries.</li>
 <li><strong>MUST</strong> accept <em>x-fapi-end-user-present</em> as an indicator that the end-user is present when a resource endpoint is called. </li>
-<li><strong>MUST</strong> log the value of <em>x-fapi-end-user-present</em> in the correlated resource request and response log entry.</li>
+<li><strong>MUST</strong> log the value of <em>x-fapi-end-user-present</em> in the correlated resource request and response log entries.</li>
 </ol>
 <h4 id='3-1-3-data-recipients'>3.1.3. Data Recipients</h4>
 <p>Data Recipient Software Products <strong>MUST</strong> support the client provisions defined in section <a href="https://openid.net/specs/fapi-security-profile-2_0.html#section-5.3.3">5.3.3</a> of <strong><a href="#nref-FAPI-2-0-Security-Profile">[FAPI-2.0-Security-Profile]</a></strong>. </p>
@@ -4883,7 +4880,7 @@ Updated 'Baseline Security Provisions' to 'Baseline Authentication Flow Provisio
 <li> <strong>MUST</strong> support the <em>request_uri</em> parameter in accordance with <strong><a href="#nref-RFC9126">[RFC9126]</a></strong>.</li>
 <li> <strong>MUST</strong> reject pushed authorisation requests whose <em>redirect_uri</em> does not exactly match one of the Data Recipient&#39;s registered <em>redirect_uris</em>.</li>
 <li> <strong>MUST</strong> request a user identifier that can uniquely identify the customer and that is already known by the customer in the redirected page.</li>
-<li> <strong>MUST</strong> implement controls, as appropriate to the authentication mechanism(s), to minimise the risks of attacks against the authentication process, such as rate limiting. </li>
+<li> <strong>MUST</strong> implement controls, as appropriate to the authentication mechanism(s), to minimise the risk of attacks against the authentication process, such as rate limiting.</li>
 </ol>
 <h4 id='4-1-2-data-recipient-software-products'>4.1.2. Data Recipient Software Products</h4>
 <ol>
@@ -5503,7 +5500,7 @@ Updated algorithm detail to reference FAPI 2.0
 <ol>
 <li>The request <strong>MUST</strong> be presented in the format of a compliant <strong><a href="#nref-JWT">[JWT]</a></strong>.</li>
 <li>The request <strong>MUST</strong> use the HTTP POST method, using the <code>application/jwt</code> content type.</li>
-<li>The JWT <strong>MUST</strong> be signed using algorithms specified in section 3.1.1 <a href="#3-1-1-cryptography-and-secrets">Cryptography and Secrets</a>.</li>
+<li>The JWT <strong>MUST</strong> be signed in accordance with section 3.1.1 (<a href="#3-1-1-cryptography-and-secrets">Cryptography and Secrets</a>).</li>
 </ol>
 
 <p>The client registration request <strong>MUST</strong> contain the following claims in the JWT payload unless designated as Optional:</p>
@@ -6637,7 +6634,7 @@ Updated Data Holder requirement to reference FAPI 2.0
 <li>Data Recipient Software Products <strong>MUST</strong> send request objects containing an <em>nbf</em> claim and an <em>exp</em> claim that has a lifetime of no longer than 60 minutes after the <em>nbf</em> claim.</li>
 <li>Data Recipient Software Products <strong>MUST</strong> only use a <em>request_uri</em> value once.</li>
 <li>Data Recipients <strong>MUST</strong> only send authorisation request data using <strong><a href="#nref-RFC9126">[RFC9126]</a></strong> (PAR) and use <strong><a href="#nref-PKCE">[PKCE]</a></strong> (<strong><a href="#nref-RFC7636">[RFC7636]</a></strong>) in accordance with <strong><a href="#nref-FAPI-2-0-Security-Profile">[FAPI-2.0-Security-Profile]</a></strong> <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html#section-5.3.3.2">section 5.3.3.2</a>.</li>
-<li>Data Recipients Software Products <strong>MUST</strong> support <strong><a href="#nref-PKCE">[PKCE]</a></strong> (<strong><a href="#nref-RFC7636">[RFC7636]</a></strong>) and <strong>SHALL</strong> use <code>S256</code> as the code challenge method.</li>
+<li>Data Recipients Software Products <strong>MUST</strong> support <strong><a href="#nref-PKCE">[PKCE]</a></strong> (<strong><a href="#nref-RFC7636">[RFC7636]</a></strong>) and <strong>MUST</strong> use <code>S256</code> as the code challenge method.</li>
 </ol>
 
 <h2 id='19-security-endpoints'>19. Security Endpoints</h2>
@@ -7539,7 +7536,9 @@ Endpoints specified as TLS <strong>MUST</strong> be configured with a certificat
 <td><ul><li>DH Brand: Used for client authentication for DH -&gt; DRSP communication and is populated in the <a href="#cdr-register-api_get-data-holder-brands">Get Data Holder Brands</a> endpoint. (See: <em>jwksEndpoint</em>).</li><li>ADR Brand: Used for client authentication for DRSP -&gt; DH &amp; Register communication and is populated in the <a href="#6-1-dynamic-client-registration">SSA</a>. (See: <em>jwks_uri</em>).</li></ul></td>
 </tr>
 </tbody></table>
-<h1 id='dcr-apis'>DCR APIs</h1><pre class="highlight diff tab-diff"><code>Updated Non-Normative example
+<h1 id='dcr-apis'>DCR APIs</h1>
+<p>This specification defines the APIs for Data Holders exposing Dynamic Client Registration endpoints.</p>
+<pre class="highlight diff tab-diff"><code>Updated Non-Normative example
 <span class="gd">- "aud": "https://mtls.dh.example.com/issuer",
 </span><span class="gi">+ "aud": "https://tls.dh.example.com",
 </span>
@@ -7556,8 +7555,6 @@ Updated request_object_signing_alg row
 <span class="gd">- Algorithm which the ADR expects to sign the request object if a request object will be part of the authorization request sent to the Data Holder.
 </span><span class="gi">+ Algorithm which the ADR expects to sign request objects.
 </span></code></pre>
-<p>This specification defines the APIs for Data Holders exposing Dynamic Client Registration endpoints.</p>
-
 <table>
 <tr><td><a href='./includes/swagger/cds_dcr.json'>DCR OpenAPI Specification (JSON)</a></td></tr>
 <tr><td><a href='./includes/swagger/cds_dcr.yaml'>DCR OpenAPI Specification (YAML)</a></td></tr>
@@ -16283,7 +16280,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td>200</td>
 <td><a href="https://tools.ietf.org/html/rfc7231#section-6.3.1">OK</a></td>
 <td>Successful response</td>
-<td><a href="#schemacdr-banking-apiresponsebankingtransactionbyidv3">ResponseBankingTransactionByIdV3</a></td>
+<td><a href="#schemacdr-banking-apiresponsebankingtransactionbyidv4">ResponseBankingTransactionByIdV4</a></td>
 </tr>
 <tr>
 <td>400</td>
@@ -24755,11 +24752,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSresponsebankingtransactionbyidv3">ResponseBankingTransactionByIdV3</h3>
+<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSresponsebankingtransactionbyidv4">ResponseBankingTransactionByIdV4</h3>
 
 <p>
   <a id="cdr-banking-api_schema-base_responsebankingtransactionbyid"></a>
-  <a class="schema-anchor" id="schemacdr-banking-apiresponsebankingtransactionbyidv3"></a>
+  <a class="schema-anchor" id="schemacdr-banking-apiresponsebankingtransactionbyidv4"></a>
 </p>
 
 <pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
@@ -24803,7 +24800,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 </span><span class="p">}</span><span class="w">
 </span></code></pre>
 
-<h3 id="cdr-banking-api_responsebankingtransactionbyidv3_properties">Properties</h3>
+<h3 id="cdr-banking-api_responsebankingtransactionbyidv4_properties">Properties</h3>
 
 <table><thead>
 <tr>
@@ -24816,7 +24813,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 </thead><tbody>
 <tr>
 <td>data</td>
-<td><a href="#schemacdr-banking-apibankingtransactiondetailv3">BankingTransactionDetailV3</a></td>
+<td><a href="#schemacdr-banking-apibankingtransactiondetailv4">BankingTransactionDetailV4</a></td>
 <td>mandatory</td>
 <td></td>
 <td>none</td>
@@ -24837,11 +24834,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSbankingtransactiondetailv3">BankingTransactionDetailV3</h3>
+<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSbankingtransactiondetailv4">BankingTransactionDetailV4</h3>
 
 <p>
   <a id="cdr-banking-api_schema-base_bankingtransactiondetail"></a>
-  <a class="schema-anchor" id="schemacdr-banking-apibankingtransactiondetailv3"></a>
+  <a class="schema-anchor" id="schemacdr-banking-apibankingtransactiondetailv4"></a>
 </p>
 
 <pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
@@ -24879,7 +24876,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 </span><span class="p">}</span><span class="w">
 </span></code></pre>
 
-<h3 id="cdr-banking-api_bankingtransactiondetailv3_properties">Properties</h3>
+<h3 id="cdr-banking-api_bankingtransactiondetailv4_properties">Properties</h3>
 
 <p><em>allOf</em></p>
 
@@ -24945,7 +24942,7 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td><a href="#common-field-types">Enum</a></td>
 <td>optional</td>
 <td></td>
-<td>Optional extended data specific to transactions. Currently extended data is supported for NPP service overlays.</td>
+<td>Optional extended data specific to transactions. Currently, extended data is supported for NPP payment services.</td>
 </tr>
 <tr>
 <td>»» nppPayload</td>
@@ -24973,25 +24970,25 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td><a href="#common-field-types">ExternalRef</a></td>
 <td>optional</td>
 <td></td>
-<td>Purpose of the payment. Format is defined by the NPP standards for the NPP overlay services including Osko (X2P1).</td>
+<td>A specific, transactional-level code (typically 2 to 4 characters) that travels end-to-end with the payment. It describes the precise commercial or non-regulatory economic intent behind the transfer. The ISO 20022 format, a global payment messaging standard, is the basis upon which the mandatory core messaging standard within the NPP is defined.</td>
 </tr>
 <tr>
 <td>»»» service</td>
-<td><a href="#schemacdr-banking-apinpppaymentservice">NppPaymentService</a></td>
+<td><a href="#schemacdr-banking-apinpppaymentservicev2">NppPaymentServiceV2</a></td>
 <td>mandatory</td>
 <td></td>
-<td>Identifier of the applicable overlay service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
+<td>Identifier of the applicable NPP payment service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
 </tr>
 <tr>
 <td>»»» serviceVersion</td>
 <td><a href="#common-field-types">ExternalRef</a></td>
 <td>mandatory</td>
 <td></td>
-<td>Two-digit NPP service overlay version with leading zero.</td>
+<td>Two-digit NPP payment service version, which may include a leading zero. The format follows the New Payments Platform Participant Back Office Design Considerations.</td>
 </tr>
 </tbody></table>
 
-<h4 id="cdr-banking-api_bankingtransactiondetailv3_enumerated-values-main">Enumerated Values</h4>
+<h4 id="cdr-banking-api_bankingtransactiondetailv4_enumerated-values-main">Enumerated Values</h4>
 
 <table><thead>
 <tr>
@@ -28376,19 +28373,19 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSnpppaymentservice">NppPaymentService</h3>
+<h3 class="schema-toc" id="cdr-banking-api_schemas_tocSnpppaymentservicev2">NppPaymentServiceV2</h3>
 
 <p>
   <a id="cdr-banking-api_schema-base_npppaymentservice"></a>
-  <a class="schema-anchor" id="schemacdr-banking-apinpppaymentservice"></a>
+  <a class="schema-anchor" id="schemacdr-banking-apinpppaymentservicev2"></a>
 </p>
 
 <pre class="highlight json tab-json"><code><span class="s2">"X2P1"</span><span class="w">
 </span></code></pre>
 
-<p><em>Identifier of the applicable overlay service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</em></p>
+<p><em>Identifier of the applicable NPP payment service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</em></p>
 
-<h3 id="cdr-banking-api_npppaymentservice_properties">Properties</h3>
+<h3 id="cdr-banking-api_npppaymentservicev2_properties">Properties</h3>
 
 <table><thead>
 <tr>
@@ -28404,11 +28401,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 <td><a href="#common-field-types">Enum</a></td>
 <td>mandatory</td>
 <td></td>
-<td>Identifier of the applicable overlay service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
+<td>Identifier of the applicable NPP payment service. The <em>service</em> is used in conjunction with the <em>serviceVersion</em>. See <a href="#npp-services">here</a> for more details.</td>
 </tr>
 </tbody></table>
 
-<h4 id="cdr-banking-api_npppaymentservice_enumerated-values-main">Enumerated Values</h4>
+<h4 id="cdr-banking-api_npppaymentservicev2_enumerated-values-main">Enumerated Values</h4>
 
 <table><thead>
 <tr>
@@ -28422,11 +28419,11 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 <tr>
 <td><em>anonymous</em></td>
-<td>IFTI</td>
+<td>SCT</td>
 </tr>
 <tr>
 <td><em>anonymous</em></td>
-<td>BSCT</td>
+<td>SCTXBRDR</td>
 </tr>
 <tr>
 <td><em>anonymous</em></td>
@@ -29575,9 +29572,9 @@ To perform this operation, you must be authenticated and authorised with the fol
 
 <h2 id='npp-services'>NPP Services</h2>
 
-<p>The <a href="#cdr-banking-api_schemas_tocSnpppaymentservice"><em>service</em> enumeration</a> provides the values for specifying New Payments Platform (NPP) payments by their NPP service category. These are explained in the following tables:</p>
+<p>The <a href="#cdr-banking-api_schemas_tocSnpppaymentservicev2"><em>service</em> enumeration</a> provides the values for specifying New Payments Platform (NPP) payments by their NPP service category. These are explained in the following table:</p>
 
-<p><strong>NPP Service Overlay Codes</strong></p>
+<p><strong>NPP Payment Service Codes</strong></p>
 
 <table><thead>
 <tr>
@@ -29587,19 +29584,19 @@ To perform this operation, you must be authenticated and authorised with the fol
 </thead><tbody>
 <tr>
 <td>X2P1</td>
-<td>Represents the Osko payment service that allow consumers and businesses to send money between eligible accounts in near real-time.</td>
+<td>Osko payment service using the X2P1 Business Service.<br/><br/>Note: X2P1 is scheduled to be decommissioned from the NPP on 3 May 2027.</td>
 </tr>
 <tr>
-<td>BSCT</td>
-<td>Basic Single Credit Transfers means a credit payment message sent over the NPP without an overlay. It is an individual transaction that will be cleared then settled.</td>
+<td>SCT</td>
+<td>Single Credit Transfer (SCT) means a credit payment message sent over the NPP.<br/><br/>Note: On and from 3 May 2027, Osko service payments are included within SCT.</td>
+</tr>
+<tr>
+<td>SCTXBRDR</td>
+<td>SCTXBRDR refers to the payment service that processes inbound international payments routed into domestic Australian bank accounts.</td>
 </tr>
 <tr>
 <td>CATSCT</td>
 <td>Category Purpose Payments denote categorised payments for super, tax and payroll payments. This service helps third parties to instruct financial institutions on the purpose of the payment and priority. These payments may represent additional reference information in the payment message, which can be presented to the payee. For example, &quot;Adjustment pay for week ending 20/1/19&quot; or &quot;Commission payment for Quarter 1&quot;, up to date details of hours paid, superannuation contributions or details relevant to the employee payslip.</td>
-</tr>
-<tr>
-<td>IFTI</td>
-<td>International Funds Transfers Instructions (IFTIs) are payments sent between an Australian financial institution and an overseas financial institution.</td>
 </tr>
 </tbody></table>
 <h1 id='energy-apis'>Energy APIs</h1>
@@ -49644,180 +49641,6 @@ To perform this operation, you must be authenticated and authorised with the fol
 </tr>
 </tbody></table>
 
-<h3 class="schema-toc" id="cdr-common-api_schemas_tocSresponsegetconfigurationv1">ResponseGetConfigurationV1</h3>
-
-<p>
-  <a id="cdr-common-api_schema-base_responsegetconfiguration"></a>
-  <a class="schema-anchor" id="schemacdr-common-apiresponsegetconfigurationv1"></a>
-</p>
-
-<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-  </span><span class="s2">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"V1"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://tls.dh.example.com"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"loaRequirements"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="p">{</span><span class="w">
-      </span><span class="s2">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:cds.au:cdr:2"</span><span class="p">,</span><span class="w">
-      </span><span class="s2">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-        </span><span class="s2">"common:customer.basic:read"</span><span class="w">
-      </span><span class="p">],</span><span class="w">
-      </span><span class="s2">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-        </span><span class="s2">"name"</span><span class="w">
-      </span><span class="p">]</span><span class="w">
-    </span><span class="p">}</span><span class="w">
-  </span><span class="p">]</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre>
-
-<h3 id="cdr-common-api_responsegetconfigurationv1_properties">Properties</h3>
-
-<table><thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td>version</td>
-<td><a href="#schemacdr-common-apiresponseversion">ResponseVersion</a></td>
-<td>mandatory</td>
-<td></td>
-<td>The payload version that the endpoint has responded with. The value <strong>SHALL</strong> be a string formed by concatenating the uppercase letter <code>V</code> with the response version integer. e.g., <code>V1</code>.</td>
-</tr>
-<tr>
-<td>issuer</td>
-<td><a href="#schemacdr-common-apiconfigurationissuer">ConfigurationIssuer</a></td>
-<td>mandatory</td>
-<td></td>
-<td>The <em>issuer</em> associated with this configuration. The value <strong>SHALL</strong> match the <em>issuer</em> provided in other implementation metadata, including the <strong><a href="#nref-OIDD">[OIDD]</a></strong>.</td>
-</tr>
-<tr>
-<td>loaRequirements</td>
-<td>[<a href="#schemacdr-common-apileveldetailv1">LevelDetailV1</a>]</td>
-<td>mandatory</td>
-<td></td>
-<td>Details of the Level of Assurance required for the granting of requested scopes and claims. All CDR scopes and claims that are applicable to the Data Holder <strong>SHALL</strong> be specified for reference by Data Recipients. For more information, refer to <a href="#13-levels-of-assurance-loas">Levels of Assurance (LoAs)</a> and <a href="#14-credential-requirements">Credential Requirements</a>. Other custom levels, scopes and claims <strong>MAY</strong> be specified in additional entries.</td>
-</tr>
-</tbody></table>
-
-<h3 class="schema-toc" id="cdr-common-api_schemas_tocSresponseversion">ResponseVersion</h3>
-
-<p>
-  <a id="cdr-common-api_schema-base_responseversion"></a>
-  <a class="schema-anchor" id="schemacdr-common-apiresponseversion"></a>
-</p>
-
-<pre class="highlight json tab-json"><code><span class="s2">"V1"</span><span class="w">
-</span></code></pre>
-
-<p><em>The payload version that the endpoint has responded with. The value <strong>SHALL</strong> be a string formed by concatenating the uppercase letter <code>V</code> with the response version integer. e.g., <code>V1</code>.</em></p>
-
-<h3 id="cdr-common-api_responseversion_properties">Properties</h3>
-
-<table><thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td><em>anonymous</em></td>
-<td>string</td>
-<td>mandatory</td>
-<td></td>
-<td>The payload version that the endpoint has responded with. The value <strong>SHALL</strong> be a string formed by concatenating the uppercase letter <code>V</code> with the response version integer. e.g., <code>V1</code>.</td>
-</tr>
-</tbody></table>
-
-<h3 class="schema-toc" id="cdr-common-api_schemas_tocSconfigurationissuer">ConfigurationIssuer</h3>
-
-<p>
-  <a id="cdr-common-api_schema-base_configurationissuer"></a>
-  <a class="schema-anchor" id="schemacdr-common-apiconfigurationissuer"></a>
-</p>
-
-<pre class="highlight json tab-json"><code><span class="s2">"https://tls.dh.example.com"</span><span class="w">
-</span></code></pre>
-
-<p><em>The <em>issuer</em> associated with this configuration. The value <strong>SHALL</strong> match the <em>issuer</em> provided in other implementation metadata, including the <strong><a href="#nref-OIDD">[OIDD]</a></strong>.</em></p>
-
-<h3 id="cdr-common-api_configurationissuer_properties">Properties</h3>
-
-<table><thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td><em>anonymous</em></td>
-<td>string</td>
-<td>mandatory</td>
-<td></td>
-<td>The <em>issuer</em> associated with this configuration. The value <strong>SHALL</strong> match the <em>issuer</em> provided in other implementation metadata, including the <strong><a href="#nref-OIDD">[OIDD]</a></strong>.</td>
-</tr>
-</tbody></table>
-
-<h3 class="schema-toc" id="cdr-common-api_schemas_tocSleveldetailv1">LevelDetailV1</h3>
-
-<p>
-  <a id="cdr-common-api_schema-base_leveldetail"></a>
-  <a class="schema-anchor" id="schemacdr-common-apileveldetailv1"></a>
-</p>
-
-<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-  </span><span class="s2">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:cds.au:cdr:2"</span><span class="p">,</span><span class="w">
-  </span><span class="s2">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="s2">"common:customer.basic:read"</span><span class="w">
-  </span><span class="p">],</span><span class="w">
-  </span><span class="s2">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="s2">"name"</span><span class="w">
-  </span><span class="p">]</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre>
-
-<h3 id="cdr-common-api_leveldetailv1_properties">Properties</h3>
-
-<table><thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td>level</td>
-<td>string</td>
-<td>mandatory</td>
-<td></td>
-<td>Level of Assurance (LoA) required for the associated <em>scopes</em> and <em>claims</em>.</td>
-</tr>
-<tr>
-<td>scopes</td>
-<td>[string]</td>
-<td>optional</td>
-<td></td>
-<td>Scopes supported at the associated <em>level</em> (LoA).</td>
-</tr>
-<tr>
-<td>claims</td>
-<td>[string]</td>
-<td>optional</td>
-<td></td>
-<td>Claims supported at the associated <em>level</em> (LoA).</td>
-</tr>
-</tbody></table>
-
 <h3 class="schema-toc" id="cdr-common-api_schemas_tocSresponsecommoncustomer">ResponseCommonCustomer</h3>
 
 <p>
@@ -55473,18 +55296,18 @@ would become the secondary endpoint:<br>
 <span class="gd">- The x-fapi-auth-date header MUST NOT be passed to AEMO and AEMO MUST NOT require this header
 - The x-fapi-customer-ip-address header MUST NOT be passed to AEMO and AEMO MUST NOT require this header
 - The x-cds-client-headers header MUST NOT be passed to AEMO and AEMO MUST NOT require this header
-</span><span class="gi">+ Except for *x-fapi-interaction-id* and *x-fapi-end-user-present* headers with the prefix "*x-fapi-*" **MUST NOT** be passed to AEMO and AEMO **MUST NOT** require these headers
+</span><span class="gi">+ Except for *x-fapi-interaction-id* and *x-fapi-end-user-present*, headers with the prefix "*x-fapi-*" **MUST NOT** be passed to AEMO and AEMO **MUST NOT** require these headers.
 </span>
 Added new header to support secondary data holder NFRs
-<span class="gi">+ The x-fapi-end-user-present header MUST be passed to AEMO to reflect the value received from the Data Recipient
+<span class="gi">+ The x-fapi-end-user-present header MUST be passed to AEMO to reflect the value received from the Data Recipient.
 </span>
 </code></pre>
 <p>The following variations to the endpoints published by AEMO from the energy sector endpoints apply:</p>
 
 <ul>
-<li>Except for <em>x-fapi-interaction-id</em> and <em>x-fapi-end-user-present</em> headers with the prefix &quot;<em>x-fapi-</em>&quot; <strong>MUST NOT</strong> be passed to AEMO and AEMO <strong>MUST NOT</strong> require these headers</li>
+<li>Except for <em>x-fapi-interaction-id</em> and <em>x-fapi-end-user-present</em>, headers with the prefix &quot;<em>x-fapi-</em>&quot; <strong>MUST NOT</strong> be passed to AEMO and AEMO <strong>MUST NOT</strong> require these headers.</li>
 <li>The <em>x-cds-client-headers</em> header <strong>MUST NOT</strong> be passed to AEMO and AEMO <strong>MUST NOT</strong> require this header</li>
-<li>The  <em>x-fapi-end-user-present</em> header <strong>MUST</strong> be passed to AEMO to reflect the value received from the Data Recipient</li>
+<li>The  <em>x-fapi-end-user-present</em> header <strong>MUST</strong> be passed to AEMO to reflect the value received from the Data Recipient.</li>
 <li>A new header named <em>x-cds-arrangement</em> <strong>MUST</strong> be passed to AEMO for every invocation. This header should contain the arrangement ID for the consent that the request is being made under and will be used for tracing and audit purposes. This field <strong>MUST</strong> be populated but AEMO <strong>MUST NOT</strong> seek to validate the consent associated with the arrangement</li>
 <li>All occurrences of the <em>servicePointId</em> field, whether in a request, a response, or as an input parameter (such as path parameter or query parameter) should be populated with the equivalent <em>NationalMeteringId</em> in plain text</li>
 <li>Fields in the links object for all responses <strong>MUST</strong> be translated by the Data Holder into values that are valid for a Data Recipient to be able to call back to the Data Holder</li>
